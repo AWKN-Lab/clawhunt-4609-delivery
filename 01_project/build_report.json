@@ -1,0 +1,60 @@
+{
+ "blender": "4.2.23 LTS",
+ "engine": "CYCLES",
+ "device": "CPU",
+ "samples": 8,
+ "resolution": [
+  1280,
+  720
+ ],
+ "fps": 24,
+ "frame_range": [
+  1,
+  960
+ ],
+ "buildings": 18,
+ "window_quads": 222,
+ "lamps": 6,
+ "orbs": 36,
+ "drivers": 158,
+ "cameras": [
+  "shot01",
+  "shot02",
+  "shot03",
+  "shot04",
+  "shot05",
+  "shot06"
+ ],
+ "markers": [
+  [
+   "shot01",
+   1,
+   "shot01"
+  ],
+  [
+   "shot02",
+   161,
+   "shot02"
+  ],
+  [
+   "shot03",
+   321,
+   "shot03"
+  ],
+  [
+   "shot04",
+   481,
+   "shot04"
+  ],
+  [
+   "shot05",
+   641,
+   "shot05"
+  ],
+  [
+   "shot06",
+   801,
+   "shot06"
+  ]
+ ]
+}
