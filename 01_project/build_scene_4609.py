@@ -450,6 +450,8 @@ for coll_name, members in (("SHOTS", cams),):
 
 # ---------------------------------------------------------------- save + evidence frame
 blend_path = os.path.join(PROJECT, "city_pulse.blend")
+# no .blend1 backup files in the delivery (client requires no stray backups)
+bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=blend_path)
 
 report = {
