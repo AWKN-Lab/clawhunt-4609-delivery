@@ -36,6 +36,8 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
         rel = os.path.relpath(p, ROOT)
         if rel == args.out:
             continue
+        if rel.replace(os.sep, "/") == "01_project/SOLUTION_4609.md":
+            continue  # the delivery body itself is not part of the package inventory
         files.append({
             "path": rel.replace(os.sep, "/"),
             "bytes": os.path.getsize(p),

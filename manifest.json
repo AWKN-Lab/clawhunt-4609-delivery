@@ -3,7 +3,7 @@
  "project": "夜城脉动 city_pulse",
  "generator": "01_project/make_manifest.py",
  "file_count": 1016,
- "total_bytes": 2403745122,
+ "total_bytes": 2418082731,
  "files": [
   {
    "path": ".gitignore",
@@ -36,11 +36,6 @@
    "sha256": "1f070c02b227a229a95cb197feccd1ae2bae5615cc4329684e0866f28620a094"
   },
   {
-   "path": "01_project/SOLUTION_4609.md",
-   "bytes": 6547,
-   "sha256": "99ffa9e48a6e37b45f5756ef5e8e9b8e1656b16beeeecb0e90cf4c38881dd72c"
-  },
-  {
    "path": "01_project/VERIFY.json.txt",
    "bytes": 3930,
    "sha256": "4f55312479e773625f526fa2100231d556e0e709c5d2afcc013c0da49c67d98f"
@@ -67,18 +62,23 @@
   },
   {
    "path": "01_project/make_manifest.py",
-   "bytes": 1589,
-   "sha256": "ded359fc9ec8cde279163c1bbc75edf83b558a5bbae947e499274aaeed38a2a4"
+   "bytes": 1745,
+   "sha256": "3cea344e27a96e7f63eb717bb574463999532727ad60118222572bb8647d0c78"
   },
   {
    "path": "01_project/make_solution.py",
-   "bytes": 9269,
-   "sha256": "3ea3598cf048b310b863bdae17107e5cab5cb858223948227b410d8bbc83371f"
+   "bytes": 8784,
+   "sha256": "2643848215e04c0a46cdc417f27661a96ed0997b308bdd59feebf95fc83d02c9"
   },
   {
    "path": "01_project/render_keyframes.py",
    "bytes": 2144,
    "sha256": "8b1d21d368f85fe515cfdc3a08fb1442da25fcf853e80aaa2807d0afe8321a46"
+  },
+  {
+   "path": "01_project/render_log_4609.txt",
+   "bytes": 14344485,
+   "sha256": "42fad0440cbabb6c3f7dfc8abe3a4fb8ce7770d415e2ede860d458588ec49a0c"
   },
   {
    "path": "01_project/render_shots.py",
