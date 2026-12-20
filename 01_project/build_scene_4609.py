@@ -325,9 +325,11 @@ smoke_mat = new_material("m_smoke", (0.05, 0.05, 0.055), rough=0.9,
                           emission=(0.30, 0.26, 0.23), emit_strength=1.2)
 # prototype puff used as the particle instance (Blender 4.2 headless Cycles does
 # not render HALO particles; OBJECT instancing does render, same parameter set)
-bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.7, location=(0.0, 0.0, 60.0))
+bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.6, location=(0.0, 0.0, 60.0))
 puff = bpy.context.object
 puff.name = "smoke_puff_proto"
+for _p in puff.data.polygons:
+    _p.use_smooth = True
 puff.data.materials.append(smoke_mat)
 puff.hide_render = True
 puff.hide_viewport = True
@@ -409,12 +411,14 @@ for row in range(6):
 SHOT_SPEC = [
     # name, start, direction(unit), span(m), aim point
     ("shot01", (-40.0, -2.0, 2.5), (1.0, 0.0, 0.055), 9.0, (10.0, 0.0, 3.0)),
-    ("shot02", (-30.0, -8.0, 4.0), (1.0, 0.0, 0.0), 60.0, (25.0, 0.0, 5.0)),
-    ("shot03", (40.0, -14.0, 3.0), (0.80, 0.60, 0.06), 21.4, (85.0, 0.0, 1.0)),
+    ("shot02", (-30.0, -8.0, 4.0), (1.0, 0.0, 0.0), 60.0, (62.0, -3.0, 5.0)),
+    ("shot03", (30.0, 14.0, 6.0), (0.857, -0.429, 0.286), 21.4, (-12.0, 0.0, 4.0)),
     ("shot04", (-32.0, 16.0, 5.5), (0.86, -0.32, 0.10), 19.2, (-8.0, 8.0, 1.6)),
     ("shot05", (-38.0, 16.0, 9.0), (0.90, -0.36, 0.24), 33.6, (-14.0, 0.0, 11.0)),
     ("shot06", (10.0, 0.0, 12.0), (0.278, 0.0, 0.960), 33.5, (0.0, 0.0, 6.0)),
 ]
+# shots whose aim target follows the camera (camera-relative framing)
+TARGET_OFFSET = {"shot02": (30.0, 26.0, 7.0)}
 cams = []
 for si, (name, start, direction, span, aim) in enumerate(SHOT_SPEC):
     d = Vector(direction).normalized()
@@ -432,7 +436,20 @@ for si, (name, start, direction, span, aim) in enumerate(SHOT_SPEC):
         for kp in fc.keyframe_points:
             kp.interpolation = "LINEAR"
     tgt = link(bpy.data.objects.new(name + "_target", None))
-    tgt.location = Vector(aim)
+    off = TARGET_OFFSET.get(name)
+    if off:
+        # camera-relative aim target: keeps the framing locked for the whole
+        # move, so a 60 m sweep shows the building row passing by instead of
+        # drifting into empty sky once the camera passes a static target.
+        tgt.location = Vector(start) + Vector(off)
+        tgt.keyframe_insert(data_path="location", frame=1 + si * SHOT_FRAMES)
+        tgt.location = end + Vector(off)
+        tgt.keyframe_insert(data_path="location", frame=1 + si * SHOT_FRAMES + SHOT_FRAMES - 1)
+        for tfc in tgt.animation_data.action.fcurves:
+            for kp in tfc.keyframe_points:
+                kp.interpolation = "LINEAR"
+    else:
+        tgt.location = Vector(aim)
     tgt.empty_display_size = 1.5
     con = cam.constraints.new("TRACK_TO")
     con.target = tgt

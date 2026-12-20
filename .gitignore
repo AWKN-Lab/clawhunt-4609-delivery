@@ -1,2 +1,5 @@
 04_render/**/*.png
+08_preview/keyframes_1280x720/*.png
+07_output/_frames_all/
+07_output/*_frames.zip
 01_project/concat_*.txt

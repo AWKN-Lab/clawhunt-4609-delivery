@@ -33,12 +33,21 @@ verify = open(os.path.join(ROOT, "01_project", "VERIFY.json.txt"), encoding="utf
 vjson = json.loads(verify[len("###VERIFY###"):].strip())
 
 RELEASE = "https://github.com/AWKN-Lab/clawhunt-4609-delivery/releases/download/r1-4609"
+REGISTRY = "/workspace/output/data/release_assets.json"
 zips = []
-for si in range(1, 7):
-    z = os.path.join(ROOT, "07_output", "shot%02d_frames.zip" % si)
-    if os.path.exists(z):
-        zips.append((si, os.path.basename(z), os.path.getsize(z), sha256_of(z),
-                     "%s/%s" % (RELEASE, os.path.basename(z))))
+if os.path.exists(REGISTRY):
+    reg = json.load(open(REGISTRY, encoding="utf-8"))
+    for si in range(1, 7):
+        rec = reg.get("shot%02d_frames.zip" % si)
+        if rec:
+            zips.append((si, "shot%02d_frames.zip" % si, rec["bytes"], rec["sha256"],
+                         "%s/shot%02d_frames.zip" % (RELEASE, si)))
+else:
+    for si in range(1, 7):
+        z = os.path.join(ROOT, "07_output", "shot%02d_frames.zip" % si)
+        if os.path.exists(z):
+            zips.append((si, os.path.basename(z), os.path.getsize(z), sha256_of(z),
+                         "%s/%s" % (RELEASE, os.path.basename(z))))
 mp4 = os.path.join(ROOT, "07_output", "city_pulse_40s_960x540_24fps.mp4")
 mp4_line = ""
 if os.path.exists(mp4):

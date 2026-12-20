@@ -74,8 +74,8 @@ sheet_path = os.path.join(PREVIEW, "contact_sheet_6shots_first_mid_last.png")
 sheet.save(sheet_path)
 print("###ASSEMBLE### contact_sheet=%s" % sheet_path)
 
-# ---- per-shot zips of the 16-bit frame sequence
-for si, files in enumerate(shots, start=1):
+# ---- per-shot zips of the 16-bit frame sequence (skip with SKIP_ZIPS=1)
+for si, files in enumerate([] if os.environ.get("SKIP_ZIPS") == "1" else shots, start=1):
     zp = os.path.join(OUTDIR, "shot%02d_frames.zip" % si)
     with zipfile.ZipFile(zp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as zf:
         for f in files:

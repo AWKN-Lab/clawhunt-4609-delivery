@@ -5,7 +5,7 @@
 ## 1. 交付物（公开仓 https://github.com/AWKN-Lab/clawhunt-4609-delivery）
 
 - 仓库：https://github.com/AWKN-Lab/clawhunt-4609-delivery
-- 验收基线 commit：pending-final-commit
+- 验收基线 commit：pending
 - 01_project/city_pulse.blend —— Blender 4.2.23 LTS 原生工程（单 .blend、24 fps、960 帧、AgX、16 位、Cycles CPU）
 - 01_project/build_scene_4609.py —— 从空场景程序化搭建全工程的构建脚本（可一键复跑重建）
 - 01_project/verify_blend_4609.py —— 只读事实核验脚本（不写文件）
@@ -16,14 +16,26 @@
 - 06_audio/ —— 保留目录 + 说明（本片未用音乐与配音）
 - 07_output/ —— 成片 mp4 + 每镜逐帧 zip（见下）
 - 08_preview/ —— 每镜首/中/尾联系表、逐镜小样、18 张 1280×720 全质量代表帧
-- manifest.json —— 全包 86 个文件的字节数与 sha256
+- manifest.json —— 全包 1016 个文件的字节数与 sha256
 - shotlist.csv —— 分镜表；RIGHTS.md —— 权属链说明 + 第三方素材清单（数量 0）+ 授权
 
 ## 2. 逐帧交付包与哈希（下载即核）
 
+- shot01 逐帧 160 帧：shot01_frames.zip（401622552 字节，sha256 541223c2092f2c4876e637d9b78403be62269c2112d7a22100a86c9f799f5c00）
+  下载：https://github.com/AWKN-Lab/clawhunt-4609-delivery/releases/download/r1-4609/shot01_frames.zip
+- shot02 逐帧 160 帧：shot02_frames.zip（364867122 字节，sha256 729a4f0052f53b5436dbbef9ebf51e2e90057295cd3ca122ccb4860e1df91eec）
+  下载：https://github.com/AWKN-Lab/clawhunt-4609-delivery/releases/download/r1-4609/shot02_frames.zip
+- shot03 逐帧 160 帧：shot03_frames.zip（413376899 字节，sha256 8248375e05a2521bc7dbf79ca512169d510a23dc6d15c005c2f80fdcee922c16）
+  下载：https://github.com/AWKN-Lab/clawhunt-4609-delivery/releases/download/r1-4609/shot03_frames.zip
+- shot04 逐帧 160 帧：shot04_frames.zip（396581263 字节，sha256 a33cb34785bffb0fc29f7f32789d7f4dcdbde3f9f6148cd5de1a22600469621f）
+  下载：https://github.com/AWKN-Lab/clawhunt-4609-delivery/releases/download/r1-4609/shot04_frames.zip
+- shot05 逐帧 160 帧：shot05_frames.zip（370570557 字节，sha256 a620e2b890c445e1ed1669f90cf228e7659a3a33e98eebcb5de69a9733245b53）
+  下载：https://github.com/AWKN-Lab/clawhunt-4609-delivery/releases/download/r1-4609/shot05_frames.zip
+- shot06 逐帧 160 帧：shot06_frames.zip（372882206 字节，sha256 3c8c25cdc4a1dcaa968ecfdff5538573e68a2c9f6c32e50d44b10e664725c338）
+  下载：https://github.com/AWKN-Lab/clawhunt-4609-delivery/releases/download/r1-4609/shot06_frames.zip
+- 成片 mp4：city_pulse_40s_960x540_24fps.mp4（9067830 字节，sha256 68eee21490bfe932efd684ba48f8dcd0935bf570376342b86cb033ba3e5706d6）
 
-
-逐帧 960 张的逐文件 sha256 见 manifest.json（86 个文件条目，可复算）。
+逐帧 960 张的逐文件 sha256 见 manifest.json（1016 个文件条目，可复算）。
 
 ## 3. 验收标准逐条对照
 
